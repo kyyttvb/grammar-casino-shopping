@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Abroad: Grammar Casino &amp; City Detective</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BRIGHT EUROPEAN BOUTIQUE & CAFÉ PALETTE (DEFAULT + THEMES)
+       ========================================================================== */
+    :root {
+      --bg-cream: #faf6f0;
+      --bg-paper: #ffffff;
+      --bg-warm: #f4ede3;
+      --coffee-dark: #1e293b;
+      --coffee-med: #475569;
+      --coffee-light: #64748b;
+      --terracotta: #0d9488;
+      --terracotta-hover: #0f766e;
+      --terracotta-soft: #ccfbf1;
+      --emerald: #0f766e;
+      --emerald-hover: #115e59;
+      --emerald-soft: #f0fdf4;
+      --success-text: #15803d;
+      --success-border: #86efac;
+      --gold: #d97706;
+      --gold-coral: #e05a47;
+      --gold-soft: #fef3c7;
+      --gold-border: #fcd34d;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --border-soft: #e6dccf;
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 12px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.10);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body[data-theme="lavender"] {
+      --bg-cream: #f8f7fc;
+      --bg-paper: #ffffff;
+      --bg-warm: #efeefa;
+      --coffee-dark: #1e1b4b;
+      --coffee-med: #4338ca;
+      --coffee-light: #6366f1;
+      --terracotta: #4f46e5;
+      --terracotta-hover: #4338ca;
+      --terracotta-soft: #e0e7ff;
+      --emerald: #6d28d9;
+      --emerald-hover: #5b21b6;
+      --emerald-soft: #f0fdf4;
+      --success-text: #15803d;
+      --success-border: #86efac;
+      --gold: #9333ea;
+      --gold-coral: #7e22ce;
+      --gold-soft: #f3e8ff;
+      --gold-border: #d8b4fe;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --border-soft: #ddd6fe;
+    }
+
+    body[data-theme="sunset"] {
+      --bg-cream: #fffaf5;
+      --bg-paper: #ffffff;
+      --bg-warm: #ffedd5;
+      --coffee-dark: #292524;
+      --coffee-med: #57534e;
+      --coffee-light: #78716c;
+      --terracotta: #ea580c;
+      --terracotta-hover: #c2410c;
+      --terracotta-soft: #ffedd5;
+      --emerald: #d97706;
+      --emerald-hover: #b45309;
+      --emerald-soft: #f0fdf4;
+      --success-text: #15803d;
+      --success-border: #86efac;
+      --gold: #e11d48;
+      --gold-coral: #f43f5e;
+      --gold-soft: #ffe4e6;
+      --gold-border: #fda4af;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --border-soft: #fed7aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(var(--border-soft) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--coffee-dark);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* ==========================================================================
+       HEADER & PROGRESS HUD
+       ========================================================================== */
+    header {
+      background: var(--bg-paper);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-hover));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--coffee-dark);
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--coffee-light);
+      font-weight: 600;
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .stat-pill.wallet {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #92400e;
+      font-size: 0.94rem;
+    }
+
+    .stat-pill.act-pill {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta-hover);
+    }
+
+    .theme-switcher-pill {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-switcher-pill select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--terracotta-hover);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 10px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--coffee-med);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & PILL BUTTONS
+       ========================================================================== */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-hover));
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--terracotta-hover), var(--terracotta));
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.36);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-hover));
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.28);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--emerald-hover), var(--emerald));
+    }
+
+    .btn-secondary {
+      background: var(--bg-warm);
+      color: var(--coffee-dark);
+      border: 2px solid var(--border-soft);
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-soft);
+    }
+
+    /* ==========================================================================
+       WELCOME SCREEN
+       ========================================================================== */
+    .welcome-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      max-width: 780px;
+      margin: 12px auto;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: var(--terracotta-soft);
+      color: var(--terracotta-hover);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-card h2 {
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+      color: var(--coffee-dark);
+    }
+
+    .welcome-card > p {
+      color: var(--coffee-med);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .acts-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .act-card {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .act-card .act-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .act-card.casino .act-tag {
+      background: var(--terracotta-soft);
+      color: var(--terracotta-hover);
+    }
+
+    .act-card.detective .act-tag {
+      background: var(--gold-soft);
+      color: #b45309;
+    }
+
+    .act-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--coffee-dark);
+    }
+
+    .act-card p {
+      font-size: 0.88rem;
+      color: var(--coffee-med);
+    }
+
+    /* ==========================================================================
+       ACTIVE GAME ARENA & SIDEBAR
+       ========================================================================== */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    .scene-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .scene-badge {
+      background: var(--terracotta-soft);
+      color: var(--terracotta-hover);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .scene-badge.detective-mode {
+      background: var(--gold-soft);
+      color: #b45309;
+      border: 1.5px solid var(--gold-border);
+    }
+
+    .scene-subnote {
+      font-size: 0.82rem;
+      color: var(--coffee-light);
+      font-weight: 700;
+    }
+
+    /* Scene Illustration + Situation Banner */
+    .situation-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .scene-svg-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      padding: 8px;
+    }
+
+    .scene-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .situation-text-wrap {
+      flex: 1;
+    }
+
+    .situation-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-coral);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .situation-desc {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--coffee-dark);
+    }
+
+    /* ==========================================================================
+       ACT 1: GRAMMAR CASINO BETTING & PHRASE CARDS
+       ========================================================================== */
+    .bet-panel {
+      background: var(--bg-warm);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .bet-panel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-bottom: 10px;
+    }
+
+    .bet-chips-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bet-chip-btn {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      color: var(--coffee-dark);
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bet-chip-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .bet-chip-btn.selected {
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-hover));
+      border-color: var(--terracotta-hover);
+      color: #fff;
+      transform: scale(1.06);
+      box-shadow: 0 6px 14px rgba(13, 148, 136, 0.3);
+    }
+
+    .bet-chip-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .casino-options-prompt {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--coffee-med);
+      margin-bottom: 10px;
+    }
+
+    .casino-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .phrase-choice-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-cream);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: var(--transition);
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--coffee-dark);
+    }
+
+    .phrase-choice-btn:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: var(--gold-coral);
+      transform: translateX(4px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .phrase-choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-warm);
+      color: var(--coffee-med);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-text {
+      flex: 1;
+      font-weight: 600;
+    }
+
+    .phrase-choice-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--success-text);
+      color: #14532d;
+    }
+
+    .phrase-choice-btn.correct .choice-badge {
+      background: var(--success-text);
+      color: #fff;
+    }
+
+    .phrase-choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #881337;
+    }
+
+    .phrase-choice-btn.wrong .choice-badge {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       ACT 2: CITY DETECTIVE — SPOT THE ALIEN & FIX IT
+       ========================================================================== */
+    .detective-instruction {
+      background: var(--terracotta-soft);
+      border: 1.5px solid var(--terracotta);
+      color: var(--coffee-dark);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .suspect-message-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--coffee-dark);
+      font-weight: 500;
+    }
+
+    .suspect-token {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 2px 9px;
+      margin: 2px 1px;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .suspect-token:hover:not(.locked) {
+      background: var(--gold-coral);
+      border-color: var(--gold-coral);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .suspect-token.innocent-shake {
+      background: var(--bg-cream);
+      border-color: var(--border-soft);
+      color: var(--coffee-light);
+      animation: gentleShake 0.35s ease;
+    }
+
+    .suspect-token.alien-caught {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    .suspect-token.alien-fixed {
+      background: var(--emerald-soft);
+      border-color: var(--success-text);
+      color: var(--success-text);
+      text-decoration: none;
+    }
+
+    .detective-hint-bar {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--coffee-med);
+      min-height: 28px;
+      margin-bottom: 12px;
+    }
+
+    .fix-choices-box {
+      background: var(--bg-cream);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .fix-choices-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-coral);
+      margin-bottom: 10px;
+    }
+
+    .fix-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fix-pill-btn {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .fix-pill-btn:hover:not(:disabled) {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      transform: translateY(-2px);
+    }
+
+    .fix-pill-btn.correct {
+      background: var(--success-text);
+      border-color: var(--success-text);
+      color: #fff;
+    }
+
+    .fix-pill-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ==========================================================================
+       SHARED FEEDBACK PANEL
+       ========================================================================== */
+    .feedback-panel {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      animation: fadeSlideUp 0.3s ease;
+      display: none;
+    }
+
+    .feedback-panel.visible {
+      display: block;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--emerald-soft);
+      border: 2px solid var(--success-text);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-soft);
+      border: 2px solid var(--danger);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-panel.is-correct .feedback-title {
+      color: var(--success-text);
+    }
+
+    .feedback-panel.is-wrong .feedback-title {
+      color: var(--danger);
+    }
+
+    .rule-explanation {
+      font-size: 0.92rem;
+      color: var(--coffee-dark);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .next-btn-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       SIDEBAR: TRAVEL WALLET & GRAMMAR CHEAT SHEET
+       ========================================================================== */
+    .wallet-card {
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .wallet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .wallet-header h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--coffee-dark);
+    }
+
+    .wallet-balance-big {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--terracotta-hover);
+      text-align: center;
+      background: var(--terracotta-soft);
+      border: 2px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      margin-bottom: 12px;
+      transition: transform 0.25s ease;
+    }
+
+    .wallet-balance-big.bump {
+      transform: scale(1.05);
+    }
+
+    .wallet-log {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 155px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+
+    .wallet-log li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-cream);
+      font-weight: 600;
+    }
+
+    .wallet-log li .plus {
+      color: var(--success-text);
+      font-weight: 800;
+    }
+
+    .wallet-log li .minus {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .cheatsheet-card {
+      background: var(--bg-warm);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .cheatsheet-card h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--coffee-dark);
+      margin-bottom: 10px;
+    }
+
+    .cheatsheet-group {
+      margin-bottom: 10px;
+    }
+
+    .cheatsheet-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cheatsheet-group-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-coral);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .cheatsheet-card ul {
+      list-style: none;
+      font-size: 0.79rem;
+      color: var(--coffee-med);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cheatsheet-card code {
+      background: #ffffff;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--coffee-dark);
+      border: 1px solid var(--border-soft);
+    }
+
+    /* ==========================================================================
+       ACT TRANSITION & FINAL VICTORY SCREENS
+       ========================================================================== */
+    .transition-card,
+    .victory-card {
+      background: var(--bg-paper);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      max-width: 820px;
+      margin: 12px auto;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideUp 0.4s ease;
+    }
+
+    .transition-card {
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .trophy-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      margin: 0 auto 14px;
+    }
+
+    .victory-top {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .victory-top h2 {
+      font-size: 1.8rem;
+      color: var(--coffee-dark);
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      background: var(--terracotta-soft);
+      color: var(--terracotta-hover);
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      margin-top: 8px;
+      border: 1.5px solid var(--terracotta);
+    }
+
+    .summary-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--coffee-dark);
+      border-bottom: 1.5px dashed var(--border-soft);
+      padding-bottom: 6px;
+    }
+
+    .phrases-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .phrases-list li {
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border-left: 3.5px solid var(--terracotta);
+      font-weight: 600;
+      color: var(--coffee-dark);
+    }
+
+    .phrases-list.future-list li {
+      border-left-color: var(--gold-coral);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-3px); }
+    }
+  </style>
+</head>
+<body data-theme="mint">
+
+  <!-- TOP HEADER & PROGRESS HUD -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>City Abroad: Grammar Casino &amp; City Detective</h1>
+          <p>Shopping, Cafes, Services &amp; Weekend Plans • Revision Game</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="theme-switcher-pill" title="Switch color palette">
+          <span>🎨</span>
+          <select id="theme-selector" aria-label="Color Theme">
+            <option value="mint" selected>Mint &amp; Terracotta</option>
+            <option value="lavender">Lavender &amp; Indigo</option>
+            <option value="sunset">Sunset Peach</option>
+          </select>
+        </div>
+        <div class="stat-pill act-pill" id="hud-act-label">
+          <span>🎲 Act 1: Grammar Casino</span>
+        </div>
+        <div class="stat-pill">
+          <span>📍 Round:</span>
+          <span id="hud-round">0 / 11</span>
+        </div>
+        <div class="stat-pill wallet">
+          <span>💶 Travel Cash:</span>
+          <span id="hud-cash">€100</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+      <span class="progress-label" id="progress-percent">0%</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: WELCOME -->
+    <section id="screen-welcome" class="welcome-card">
+      <span class="welcome-badge">Full Revision • Future Tenses + Polite Requests</span>
+      <h2>Ready for Your Weekend Abroad? ✈️🛍️</h2>
+      <p>
+        You start with <strong>€100</strong> in your travel wallet! Test your English in two fun acts covering <strong>shops, cafés, money, and weekend plans</strong>.
+      </p>
+
+      <div class="acts-preview-grid">
+        <div class="act-card casino">
+          <span class="act-tag">Act 1 • 6 Rounds</span>
+          <h3>🎰 Grammar Casino: Bet on the Right Phrase!</h3>
+          <p>
+            Choose your bet (<strong>€10, €20, €30, or €50</strong>), pick the polite &amp; accurate sentence, and <strong>double your bet</strong>! Watch out for grammar traps!
+          </p>
+        </div>
+
+        <div class="act-card detective">
+          <span class="act-tag">Act 2 • 5 Fast Rounds</span>
+          <h3>🔍 City Detective: Spot the Alien!</h3>
+          <p>
+            Read short messages from tourists abroad. Click the <strong>wrong ("alien") word or phrase</strong> and fix it to earn <strong>+€25</strong> per round!
+          </p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="btn-start-game">
+        <span>Start Act 1: Grammar Casino</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME ARENA -->
+    <section id="screen-game" class="game-layout hidden">
+      <!-- Left Main Stage -->
+      <div class="stage-card">
+        <!-- ACT 1 VIEW: GRAMMAR CASINO -->
+        <div id="view-casino">
+          <div class="scene-header">
+            <span class="scene-badge" id="casino-badge">Act 1 • Round 1 of 6</span>
+            <span class="scene-subnote">🎰 Place your bet, then choose!</span>
+          </div>
+
+          <div class="situation-row">
+            <div class="scene-svg-box" id="casino-svg"></div>
+            <div class="situation-text-wrap">
+              <span class="situation-label" id="casino-location">Currency Exchange</span>
+              <div class="situation-desc" id="casino-situation"></div>
+            </div>
+          </div>
+
+          <!-- Betting Controls -->
+          <div class="bet-panel" id="bet-panel">
+            <div class="bet-panel-title" id="bet-panel-title">Step 1: Choose how much to bet from your wallet:</div>
+            <div class="bet-chips-row" id="bet-chips-row">
+              <button type="button" class="bet-chip-btn" data-bet="10">Bet €10</button>
+              <button type="button" class="bet-chip-btn" data-bet="20">Bet €20</button>
+              <button type="button" class="bet-chip-btn" data-bet="30">Bet €30</button>
+              <button type="button" class="bet-chip-btn" data-bet="50">Bet €50</button>
+            </div>
+          </div>
+
+          <div class="casino-options-prompt" id="casino-options-prompt">
+            Step 2: Choose the right phrase:
+          </div>
+          <div class="casino-options" id="casino-options"></div>
+
+          <!-- Feedback Box -->
+          <div class="feedback-panel" id="casino-feedback">
+            <div class="feedback-title" id="casino-feedback-title"></div>
+            <div class="rule-explanation" id="casino-feedback-rule"></div>
+            <div class="next-btn-wrap">
+              <button type="button" class="btn-primary btn-emerald" id="btn-casino-next">
+                <span id="btn-casino-next-text">Next Round</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACT 2 VIEW: CITY DETECTIVE -->
+        <div id="view-detective" class="hidden">
+          <div class="scene-header">
+            <span class="scene-badge detective-mode" id="detective-badge">Act 2 • Case 1 of 5</span>
+            <span class="scene-subnote">🔍 +€25 Bonus per case</span>
+          </div>
+
+          <div class="situation-row">
+            <div class="scene-svg-box" id="detective-svg"></div>
+            <div class="situation-text-wrap">
+              <span class="situation-label" id="detective-location">Case File</span>
+              <div class="situation-desc" id="detective-context"></div>
+            </div>
+          </div>
+
+          <div class="detective-instruction" id="detective-step-banner">
+            Step 1: Click the <strong>1 wrong ("alien") word or phrase</strong> highlighted in the message below!
+          </div>
+
+          <div class="suspect-message-card" id="suspect-message-box"></div>
+
+          <div class="detective-hint-bar" id="detective-hint-bar"></div>
+
+          <!-- Step 2: Fix Choices (appears after clicking the alien token) -->
+          <div class="fix-choices-box hidden" id="fix-choices-box">
+            <div class="fix-choices-title">Step 2: Choose the correct replacement:</div>
+            <div class="fix-pills-row" id="fix-pills-row"></div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div class="feedback-panel" id="detective-feedback">
+            <div class="feedback-title" id="detective-feedback-title"></div>
+            <div class="rule-explanation" id="detective-feedback-rule"></div>
+            <div class="next-btn-wrap">
+              <button type="button" class="btn-primary btn-emerald" id="btn-detective-next">
+                <span id="btn-detective-next-text">Next Case</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Wallet & Grammar Cheat Sheet -->
+      <aside>
+        <div class="wallet-card">
+          <div class="wallet-header">
+            <h3>💶 Travel Wallet</h3>
+            <span style="font-size: 0.78rem; color: var(--coffee-light); font-weight: 700;">Start: €100</span>
+          </div>
+          <div class="wallet-balance-big" id="sidebar-cash">€100</div>
+          <ul class="wallet-log" id="wallet-log">
+            <li><span>Starting travel budget</span><span class="plus">€100</span></li>
+          </ul>
+        </div>
+
+        <div class="cheatsheet-card">
+          <h4>📌 Revision Cheat Sheet</h4>
+
+          <div class="cheatsheet-group">
+            <span class="cheatsheet-group-title">Future Tenses</span>
+            <ul>
+              <li><code>Present Simple</code> — timetables (<em>opens, leaves</em>)</li>
+              <li><code>Will + V</code> — instant decisions &amp; offers</li>
+              <li><code>Going to + V</code> — intentions &amp; visual proof</li>
+              <li><code>Present Cont.</code> — fixed plans (<em>booked</em>)</li>
+            </ul>
+          </div>
+
+          <div class="cheatsheet-group">
+            <span class="cheatsheet-group-title">Polite Requests &amp; Offers</span>
+            <ul>
+              <li><code>I'd like + noun / to V</code> — polite order</li>
+              <li><code>Could I / Can I + V?</code> — polite request</li>
+              <li><code>Shall I / Shall we + V?</code> — offer / idea</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SCREEN 3: INTERMISSION BETWEEN ACT 1 AND ACT 2 -->
+    <section id="screen-transition" class="transition-card hidden">
+      <div class="trophy-circle">🔍</div>
+      <span class="welcome-badge">Act 1 Complete!</span>
+      <h2 style="font-size: 1.7rem; margin-bottom: 10px;">Welcome to Act 2: City Detective!</h2>
+      <p style="color: var(--coffee-med); margin-bottom: 18px;" id="transition-summary">
+        You finished the Grammar Casino with €100 in your wallet!
+      </p>
+      <div class="act-card detective" style="text-align: left; max-width: 520px; margin: 0 auto 24px;">
+        <span class="act-tag">How to Play Act 2</span>
+        <h3>Spot the Alien &amp; Fix the Mistake (5 Cases)</h3>
+        <p>
+          1. Read the short tourist message.<br />
+          2. Click on the <strong>wrong word or phrase</strong> in the sentence.<br />
+          3. Pick the right fix to win <strong>+€25</strong> per case!
+        </p>
+      </div>
+      <button type="button" class="btn-primary btn-emerald" id="btn-start-act2">
+        <span>Start Act 2: City Detective</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 4: FINAL VICTORY & CHEAT SHEET SUMMARY -->
+    <section id="screen-victory" class="victory-card hidden">
+      <div class="victory-top">
+        <div class="trophy-circle">🏆</div>
+        <h2>Weekend Abroad Complete!</h2>
+        <p style="color: var(--coffee-med);">You mastered polite requests, restaurant &amp; shop vocabulary, and future forms!</p>
+        <div class="rank-badge" id="victory-rank-badge">Polite Traveler Pro • Final Cash: €225</div>
+      </div>
+
+      <div class="summary-columns">
+        <div class="summary-box">
+          <h3>💬 Golden Polite Phrases</h3>
+          <ul class="phrases-list">
+            <li>“Could I try this jacket on in the fitting room, please?”</li>
+            <li>“I'd like a table for two and a glass of still water, please.”</li>
+            <li>“I am allergic to nuts. What would you recommend for a starter?”</li>
+            <li>“Shall we share a dessert, or shall I ask for the bill?”</li>
+            <li>“Can I pay by card, or do you only take cash?”</li>
+          </ul>
+        </div>
+
+        <div class="summary-box">
+          <h3>⏰ Future Forms Quick Review</h3>
+          <ul class="phrases-list future-list">
+            <li><strong>Timetable (Present Simple):</strong> “The currency exchange <u>opens</u> at 9:00 AM.”</li>
+            <li><strong>Instant Decision (Will):</strong> “No card machine? No problem, I <u>will pay</u> in cash!”</li>
+            <li><strong>Evidence / Intention (Going to):</strong> “Look at that long line! We <u>are going to wait</u>!”</li>
+            <li><strong>Fixed Arrangement (Present Cont.):</strong> “I <u>am having</u> my salon appointment at 10 AM tomorrow.”</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <button type="button" class="btn-primary" id="btn-play-again">
+          <span>🔄 Play Again</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==========================================================================
+       CRISP INLINE SVG ILLUSTRATIONS (100% SELF-CONTAINED, ZERO EXTERNAL FILES)
+       ========================================================================== */
+    const SCENE_SVGS = {
+      currency: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="16" width="48" height="32" rx="7" fill="#e0f2ec" stroke="#236b53" stroke-width="2.5"/>
+        <circle cx="32" cy="32" r="9" fill="#fcf1d6" stroke="#C59B27" stroke-width="2.2"/>
+        <text x="32" y="36" text-anchor="middle" fill="#6e4904" font-family="Arial" font-weight="900" font-size="13">€</text>
+        <path d="M14 23h4M46 41h4" stroke="#236b53" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      shop: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 24h28l4 28H14l4-28z" fill="#f7e6e9" stroke="#8B2635" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M24 24v-4a8 8 0 0 1 16 0v4" stroke="#8B2635" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="44" cy="20" r="9" fill="#fcf1d6" stroke="#C59B27" stroke-width="2"/>
+        <text x="44" y="23.5" text-anchor="middle" fill="#6e4904" font-family="Arial" font-weight="900" font-size="10">%</text>
+      </svg>`,
+      cafe: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 26h26v14a13 13 0 0 1-26 0V26z" fill="#f3eadc" stroke="#2c1e16" stroke-width="2.5"/>
+        <path d="M42 29h5a5 5 0 0 1 0 10h-5" stroke="#2c1e16" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M12 53h34" stroke="#2c1e16" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M23 18c0-3 3-4 3-7M31 18c0-3 3-4 3-7" stroke="#8B2635" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      restaurant: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="34" r="18" fill="#fffdf9" stroke="#2c1e16" stroke-width="2.4"/>
+        <circle cx="32" cy="34" r="12" fill="#fcf1d6" stroke="#C59B27" stroke-width="1.8"/>
+        <path d="M10 16v36M7 16v10a3 3 0 0 0 6 0V16" stroke="#236b53" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M54 16v36M54 16c3 0 4 5 4 10h-4" stroke="#236b53" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`,
+      bill: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 10h28v44l-4.5-3-4.5 3-5-3-5 3-4.5-3-4.5 3V10z" fill="#fffdf9" stroke="#2c1e16" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M24 20h16M24 28h16M24 36h10" stroke="#8c705f" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="40" cy="38" r="5" fill="#e0f2ec" stroke="#236b53" stroke-width="2"/>
+      </svg>`,
+      calendar: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="12" y="16" width="40" height="36" rx="7" fill="#fffdf9" stroke="#2c1e16" stroke-width="2.4"/>
+        <path d="M12 26h40" stroke="#8B2635" stroke-width="2.5"/>
+        <path d="M22 11v9M42 11v9" stroke="#2c1e16" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M25 38l5 5 10-10" stroke="#236b53" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      detective: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="28" r="15" fill="#e0f2ec" stroke="#236b53" stroke-width="2.8"/>
+        <path d="M39 39l13 13" stroke="#2c1e16" stroke-width="4" stroke-linecap="round"/>
+        <path d="M23 28h10M28 23v10" stroke="#8B2635" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`
+    };
+
+    /* ==========================================================================
+       ACT 1 DATA: GRAMMAR CASINO (6 ROUNDS)
+       ========================================================================== */
+    const CASINO_ROUNDS = [
+      {
+        id: 1,
+        location: "Currency Exchange & ATM",
+        svgKey: "currency",
+        situation: "You check the sign on the currency exchange door. It shows the daily timetable.",
+        options: [
+          {
+            text: "Look at the opening hours! The currency exchange opens at 9:00 AM and closes at 6:00 PM.",
+            correct: true,
+            rule: "We use <strong>Present Simple</strong> (<em>opens, closes</em>) for official timetables and opening hours."
+          },
+          {
+            text: "Look at the opening hours! The currency exchange is going to open at 9:00 AM and will close at 6:00 PM.",
+            correct: false,
+            rule: "Trap! For official schedules and <strong>opening hours</strong> on a sign, use <strong>Present Simple</strong> (<em>opens / closes</em>), not <em>going to</em> or <em>will</em>."
+          }
+        ]
+      },
+      {
+        id: 2,
+        location: "Clothes Store • Fitting Room",
+        svgKey: "shop",
+        situation: "You see a nice jacket in your size with a 30% discount. Ask the shop assistant politely.",
+        options: [
+          {
+            text: "Excuse me, shall I try this jacket on in the fitting room? Give me a receipt too.",
+            correct: false,
+            rule: "Trap! <strong>Shall I...?</strong> is for offering help to someone else. To ask for permission for yourself, use <strong>Could I / Can I...?</strong>."
+          },
+          {
+            text: "Excuse me, could I try this jacket on in the fitting room, please?",
+            correct: true,
+            rule: "Great! <strong>Could I + verb...?</strong> is polite and natural when asking to try on clothes."
+          }
+        ]
+      },
+      {
+        id: 3,
+        location: "Busy European Café",
+        svgKey: "cafe",
+        situation: "Look at the long line of people outside the café! There is only one free table left.",
+        options: [
+          {
+            text: "Look at that huge line! We are going to wait for twenty minutes!",
+            correct: true,
+            rule: "Spot on! We use <strong>to be going to</strong> when we see clear visual evidence right now (the long line)."
+          },
+          {
+            text: "Look at that huge line! We will wait for twenty minutes!",
+            correct: false,
+            rule: "Trap! Because you see proof right in front of you (a huge line), use <strong>are going to wait</strong> instead of <em>will</em>."
+          }
+        ]
+      },
+      {
+        id: 4,
+        location: "Restaurant • Ordering & Allergies",
+        svgKey: "restaurant",
+        situation: "The soup is sold out. Ask the waiter for a starter recommendation and mention your nut allergy.",
+        options: [
+          {
+            text: "I am allergic on nuts. What do you recommend for a dessert before my main course?",
+            correct: false,
+            rule: "Double trap! We say <strong>allergic to</strong> nuts (not <em>on</em>), and a dish before the main course is a <strong>starter</strong> (not a <em>dessert</em>)."
+          },
+          {
+            text: "I am allergic to nuts. What would you recommend for a starter, please?",
+            correct: true,
+            rule: "Awesome! <strong>Allergic to</strong> + <strong>What would you recommend for a starter?</strong> is polite and accurate."
+          }
+        ]
+      },
+      {
+        id: 5,
+        location: "Café Checkout • Paying the Bill",
+        svgKey: "bill",
+        situation: "The waiter says: “Sorry, our card machine is broken right now.” You react immediately.",
+        options: [
+          {
+            text: "No problem! I will pay in cash — here is 50 euros. Keep the change as a tip!",
+            correct: true,
+            rule: "Yes! For an instant, spontaneous decision made right at the moment of speaking, use <strong>will + verb</strong> (<em>I will pay</em>)."
+          },
+          {
+            text: "No problem! I am paying in cash — here is 50 euros. Keep the refund as a tip!",
+            correct: false,
+            rule: "Trap! For an instant decision in the moment, use <strong>I will pay</strong> (not <em>I am paying</em>), and extra money back is <strong>change</strong> (not a <em>refund</em>)."
+          }
+        ]
+      },
+      {
+        id: 6,
+        location: "Weekend Plans Abroad",
+        svgKey: "calendar",
+        situation: "You already booked your hair salon visit yesterday and wrote it in your calendar for tomorrow at 10:00 AM.",
+        options: [
+          {
+            text: "Tomorrow at 10:00 AM, I will have my appointment at the hair salon.",
+            correct: false,
+            rule: "Trap! When an <strong>appointment</strong> is already booked and fixed in your calendar, use <strong>Present Continuous</strong> (<em>I am having</em>)."
+          },
+          {
+            text: "Tomorrow at 10:00 AM, I am having my appointment at the hair salon.",
+            correct: true,
+            rule: "Perfect! We use <strong>Present Continuous</strong> (<em>am/is/are + V-ing</em>) for fixed arrangements and booked appointments."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       ACT 2 DATA: CITY DETECTIVE — SPOT THE ALIEN (5 FAST CASES)
+       ========================================================================== */
+    const DETECTIVE_CASES = [
+      {
+        id: 1,
+        location: "Case #1 • Café Order",
+        svgKey: "cafe",
+        context: "A tourist wants to share a sweet cake with her friend after their main course.",
+        segments: [
+          { text: "That grilled salmon with a ", clickable: false },
+          { text: "side dish", clickable: true, isAlien: false },
+          { text: " was delicious! ", clickable: false },
+          { text: "Could I", clickable: true, isAlien: true },
+          { text: " share a chocolate ", clickable: false },
+          { text: "dessert", clickable: true, isAlien: false },
+          { text: " together?", clickable: false }
+        ],
+        alienHint: "Look at the polite question used to suggest a joint action with a friend ('...share together?').",
+        fixOptions: [
+          { text: "Shall we", correct: true },
+          { text: "Shall I", correct: false },
+          { text: "Do we", correct: false }
+        ],
+        explanation: "Use <strong>Shall we + verb...?</strong> when suggesting a joint activity together (<em>Shall we share a dessert?</em>)."
+      },
+      {
+        id: 2,
+        location: "Case #2 • Shopping Return",
+        svgKey: "shop",
+        context: "A shopper bought the wrong size sweater yesterday and wants her money back.",
+        segments: [
+          { text: "Hello! This sweater is the wrong ", clickable: false },
+          { text: "size", clickable: true, isAlien: false },
+          { text: ". Here is my ", clickable: false },
+          { text: "receipt", clickable: true, isAlien: false },
+          { text: " — can I get a ", clickable: false },
+          { text: "discount", clickable: true, isAlien: true },
+          { text: ", please?", clickable: false }
+        ],
+        alienHint: "When you return an item to a store and want your money back, what do you ask for?",
+        fixOptions: [
+          { text: "refund", correct: true },
+          { text: "bill", correct: false },
+          { text: "tip", correct: false }
+        ],
+        explanation: "A <strong>refund</strong> is the money given back to you when you return something to a shop."
+      },
+      {
+        id: 3,
+        location: "Case #3 • Bus Timetable",
+        svgKey: "bill",
+        context: "Two friends finish their coffee and check the public bus schedule outside.",
+        segments: [
+          { text: "We don't have time to sit here, so let's get two coffees ", clickable: false },
+          { text: "takeaway", clickable: true, isAlien: false },
+          { text: "! Hurry up, our bus ", clickable: false },
+          { text: "will leave", clickable: true, isAlien: true },
+          { text: " at 18:15 according to the ", clickable: false },
+          { text: "timetable", clickable: true, isAlien: false },
+          { text: ".", clickable: false }
+        ],
+        alienHint: "Check the verb tense used with an official bus timetable ('at 18:15 according to the timetable').",
+        fixOptions: [
+          { text: "leaves", correct: true },
+          { text: "is leaving", correct: false },
+          { text: "is going to leave", correct: false }
+        ],
+        explanation: "Public transport schedules use <strong>Present Simple</strong> (<em>our bus leaves at 18:15</em>)."
+      },
+      {
+        id: 4,
+        location: "Case #4 • Table Etiquette",
+        svgKey: "restaurant",
+        context: "A guest asks the waiter for forks, knives, and a paper serviette.",
+        segments: [
+          { text: "Excuse me, ", clickable: false },
+          { text: "could I have", clickable: true, isAlien: false },
+          { text: " some ", clickable: false },
+          { text: "beverage", clickable: true, isAlien: true },
+          { text: " and a clean ", clickable: false },
+          { text: "napkin", clickable: true, isAlien: false },
+          { text: " to eat my steak?", clickable: false }
+        ],
+        alienHint: "You cannot eat a steak with a drink! Which word means forks, knives, and spoons?",
+        fixOptions: [
+          { text: "cutlery", correct: true },
+          { text: "starter", correct: false },
+          { text: "still water", correct: false }
+        ],
+        explanation: "<strong>Cutlery</strong> means knives, forks, and spoons used for eating."
+      },
+      {
+        id: 5,
+        location: "Case #5 • Weekend Concert Plans",
+        svgKey: "calendar",
+        context: "Two friends talk about their confirmed meeting time tonight.",
+        segments: [
+          { text: "Tonight at 7:00 PM, ", clickable: false },
+          { text: "we will meet", clickable: true, isAlien: true },
+          { text: " Anna near the ", clickable: false },
+          { text: "ATM", clickable: true, isAlien: false },
+          { text: " — we already agreed yesterday! Also, the concert is ", clickable: false },
+          { text: "sold out", clickable: true, isAlien: false },
+          { text: ".", clickable: false }
+        ],
+        alienHint: "They already agreed on the exact time and place yesterday! Which tense shows a fixed arrangement?",
+        fixOptions: [
+          { text: "we are meeting", correct: true },
+          { text: "we meet", correct: false },
+          { text: "shall we meet", correct: false }
+        ],
+        explanation: "When two people have already agreed on a time and place, use <strong>Present Continuous</strong> (<em>we are meeting</em>)."
+      }
+    ];
+
+    /* ==========================================================================
+       GAME STATE
+       ========================================================================== */
+    const state = {
+      act: 1, // 1 = Casino, 2 = Detective
+      casinoIndex: 0,
+      detectiveIndex: 0,
+      cash: 100,
+      currentBet: null,
+      casinoAnswered: false,
+      detectiveAlienFound: false,
+      detectiveSolved: false
+    };
+
+    /* ==========================================================================
+       DOM ELEMENTS
+       ========================================================================== */
+    const screenWelcome = document.getElementById("screen-welcome");
+    const screenGame = document.getElementById("screen-game");
+    const screenTransition = document.getElementById("screen-transition");
+    const screenVictory = document.getElementById("screen-victory");
+
+    const viewCasino = document.getElementById("view-casino");
+    const viewDetective = document.getElementById("view-detective");
+
+    const hudActLabel = document.getElementById("hud-act-label");
+    const hudRound = document.getElementById("hud-round");
+    const hudCash = document.getElementById("hud-cash");
+    const progressBar = document.getElementById("progress-bar");
+    const progressPercent = document.getElementById("progress-percent");
+    const sidebarCash = document.getElementById("sidebar-cash");
+    const walletLog = document.getElementById("wallet-log");
+
+    /* ==========================================================================
+       WALLET & HUD HELPERS
+       ========================================================================== */
+    function updateWallet(delta, labelText) {
+      state.cash = Math.max(10, state.cash + delta); // Keep at least €10 so player can always bet
+      hudCash.textContent = `€${state.cash}`;
+      sidebarCash.textContent = `€${state.cash}`;
+
+      sidebarCash.classList.remove("bump");
+      void sidebarCash.offsetWidth;
+      sidebarCash.classList.add("bump");
+
+      const li = document.createElement("li");
+      const sign = delta >= 0 ? "+" : "−";
+      const cls = delta >= 0 ? "plus" : "minus";
+      li.innerHTML = `<span>${labelText}</span><span class="${cls}">${sign}€${Math.abs(delta)}</span>`;
+      walletLog.prepend(li);
+    }
+
+    function updateProgressHUD() {
+      const totalRounds = CASINO_ROUNDS.length + DETECTIVE_CASES.length; // 11
+      let completedCount = 0;
+
+      if (state.act === 1) {
+        completedCount = state.casinoIndex + (state.casinoAnswered ? 1 : 0);
+        hudActLabel.innerHTML = `<span>🎲 Act 1: Grammar Casino</span>`;
+        hudRound.textContent = `${Math.min(state.casinoIndex + 1, 6)} / 6`;
+      } else if (state.act === 2) {
+        completedCount = CASINO_ROUNDS.length + state.detectiveIndex + (state.detectiveSolved ? 1 : 0);
+        hudActLabel.innerHTML = `<span>🔍 Act 2: City Detective</span>`;
+        hudRound.textContent = `${Math.min(state.detectiveIndex + 1, 5)} / 5`;
+      } else {
+        completedCount = totalRounds;
+        hudActLabel.innerHTML = `<span>🏆 Finished!</span>`;
+        hudRound.textContent = `11 / 11`;
+      }
+
+      const pct = Math.round((completedCount / totalRounds) * 100);
+      progressBar.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+    }
+
+    /* ==========================================================================
+       ACT 1: GRAMMAR CASINO LOGIC
+       ========================================================================== */
+    function renderCasinoRound() {
+      state.act = 1;
+      state.currentBet = null;
+      state.casinoAnswered = false;
+
+      viewCasino.classList.remove("hidden");
+      viewDetective.classList.add("hidden");
+
+      const round = CASINO_ROUNDS[state.casinoIndex];
+      document.getElementById("casino-badge").textContent = `Act 1 • Round ${state.casinoIndex + 1} of ${CASINO_ROUNDS.length}`;
+      document.getElementById("casino-svg").innerHTML = SCENE_SVGS[round.svgKey] || SCENE_SVGS.cafe;
+      document.getElementById("casino-location").textContent = round.location;
+      document.getElementById("casino-situation").textContent = round.situation;
+
+      // Setup Bet Chips
+      const betTitle = document.getElementById("bet-panel-title");
+      betTitle.textContent = "Step 1: Choose how much to bet from your wallet:";
+      const chipButtons = document.querySelectorAll(".bet-chip-btn");
+      chipButtons.forEach((btn) => {
+        const val = Number(btn.getAttribute("data-bet"));
+        btn.classList.remove("selected");
+        btn.disabled = val > state.cash;
+        btn.onclick = () => {
+          if (state.casinoAnswered) return;
+          state.currentBet = val;
+          chipButtons.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          betTitle.innerHTML = `Active Bet: <strong>€${val}</strong> (Win +€${val} if correct!)`;
+        };
+      });
+
+      // Auto-select €20 default bet so student can either adjust it or click right away
+      const defaultChip = Array.from(chipButtons).find((b) => !b.disabled && Number(b.getAttribute("data-bet")) === 20)
+        || Array.from(chipButtons).find((b) => !b.disabled);
+      if (defaultChip) {
+        defaultChip.click();
+      }
+
+      // Render 2 Phrase Choices
+      const optionsBox = document.getElementById("casino-options");
+      optionsBox.innerHTML = "";
+      const letters = ["A", "B"];
+
+      round.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "phrase-choice-btn";
+        btn.innerHTML = `
+          <span class="choice-badge">${letters[idx]}</span>
+          <span class="choice-text">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleCasinoChoice(opt, btn, round));
+        optionsBox.appendChild(btn);
+      });
+
+      const fb = document.getElementById("casino-feedback");
+      fb.className = "feedback-panel";
+      document.getElementById("btn-casino-next-text").textContent =
+        state.casinoIndex === CASINO_ROUNDS.length - 1 ? "Finish Act 1" : "Next Casino Round";
+
+      updateProgressHUD();
+    }
+
+    function handleCasinoChoice(selectedOpt, clickedBtn, round) {
+      if (state.casinoAnswered) return;
+      state.casinoAnswered = true;
+
+      const bet = state.currentBet || 10;
+      document.querySelectorAll(".bet-chip-btn").forEach((b) => (b.disabled = true));
+
+      const allChoiceBtns = document.querySelectorAll(".phrase-choice-btn");
+      allChoiceBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (round.options[idx].correct) {
+          b.classList.add("correct");
+        }
+      });
+
+      const fb = document.getElementById("casino-feedback");
+      const fbTitle = document.getElementById("casino-feedback-title");
+      const fbRule = document.getElementById("casino-feedback-rule");
+
+      if (selectedOpt.correct) {
+        updateWallet(bet, `Casino Round ${state.casinoIndex + 1} Win`);
+        fb.className = "feedback-panel visible is-correct";
+        fbTitle.textContent = `🎉 Correct! You doubled your €${bet} bet (+€${bet})!`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        updateWallet(-bet, `Casino Round ${state.casinoIndex + 1} Loss`);
+        fb.className = "feedback-panel visible is-wrong";
+        fbTitle.textContent = `⚠️ Oops! You lost your €${bet} bet.`;
+      }
+
+      fbRule.innerHTML = `<strong>💡 Rule Check:</strong> ${selectedOpt.rule}`;
+      updateProgressHUD();
+    }
+
+    /* ==========================================================================
+       ACT 2: CITY DETECTIVE LOGIC
+       ========================================================================== */
+    function renderDetectiveRound() {
+      state.act = 2;
+      state.detectiveAlienFound = false;
+      state.detectiveSolved = false;
+
+      viewCasino.classList.add("hidden");
+      viewDetective.classList.remove("hidden");
+
+      const currentCase = DETECTIVE_CASES[state.detectiveIndex];
+      document.getElementById("detective-badge").textContent =
+        `Act 2 • Case ${state.detectiveIndex + 1} of ${DETECTIVE_CASES.length}`;
+      document.getElementById("detective-svg").innerHTML =
+        SCENE_SVGS[currentCase.svgKey] || SCENE_SVGS.detective;
+      document.getElementById("detective-location").textContent = currentCase.location;
+      document.getElementById("detective-context").textContent = currentCase.context;
+
+      document.getElementById("detective-step-banner").innerHTML =
+        `Step 1: Click the <strong>1 wrong ("alien") word or phrase</strong> highlighted in the message below!`;
+      document.getElementById("detective-hint-bar").textContent = "";
+      document.getElementById("fix-choices-box").classList.add("hidden");
+      document.getElementById("detective-feedback").className = "feedback-panel";
+
+      // Build clickable sentence
+      const msgBox = document.getElementById("suspect-message-box");
+      msgBox.innerHTML = "";
+
+      currentCase.segments.forEach((seg) => {
+        if (!seg.clickable) {
+          msgBox.appendChild(document.createTextNode(seg.text));
+        } else {
+          const span = document.createElement("span");
+          span.className = "suspect-token";
+          span.textContent = seg.text;
+          span.setAttribute("role", "button");
+          span.setAttribute("tabindex", "0");
+
+          span.addEventListener("click", () => {
+            if (state.detectiveAlienFound) return;
+            if (seg.isAlien) {
+              state.detectiveAlienFound = true;
+              span.classList.add("alien-caught");
+              msgBox.querySelectorAll(".suspect-token").forEach((t) => t.classList.add("locked"));
+              showDetectiveFixStep(currentCase, span);
+            } else {
+              span.classList.remove("innocent-shake");
+              void span.offsetWidth;
+              span.classList.add("innocent-shake");
+              document.getElementById("detective-hint-bar").innerHTML =
+                `🔎 Not that one — <strong>“${seg.text}”</strong> is correct! Hint: ${currentCase.alienHint}`;
+            }
+          });
+
+          msgBox.appendChild(span);
+        }
+      });
+
+      document.getElementById("btn-detective-next-text").textContent =
+        state.detectiveIndex === DETECTIVE_CASES.length - 1 ? "See Final Results" : "Next Detective Case";
+
+      updateProgressHUD();
+    }
+
+    function showDetectiveFixStep(currentCase, alienSpan) {
+      document.getElementById("detective-step-banner").innerHTML =
+        `✅ Alien phrase spotted! Now <strong>Step 2: Pick the right correction</strong> below:`;
+      document.getElementById("detective-hint-bar").textContent = "";
+
+      const fixBox = document.getElementById("fix-choices-box");
+      const pillsRow = document.getElementById("fix-pills-row");
+      fixBox.classList.remove("hidden");
+      pillsRow.innerHTML = "";
+
+      currentCase.fixOptions.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fix-pill-btn";
+        btn.textContent = opt.text;
+
+        btn.addEventListener("click", () => {
+          if (state.detectiveSolved) return;
+          state.detectiveSolved = true;
+
+          const allPills = pillsRow.querySelectorAll(".fix-pill-btn");
+          allPills.forEach((p, idx) => {
+            p.disabled = true;
+            if (currentCase.fixOptions[idx].correct) {
+              p.classList.add("correct");
+            }
+          });
+
+          const correctOption = currentCase.fixOptions.find((o) => o.correct);
+          alienSpan.textContent = correctOption.text;
+          alienSpan.classList.remove("alien-caught");
+          alienSpan.classList.add("alien-fixed");
+
+          const fb = document.getElementById("detective-feedback");
+          const fbTitle = document.getElementById("detective-feedback-title");
+          const fbRule = document.getElementById("detective-feedback-rule");
+
+          if (opt.correct) {
+            updateWallet(25, `Detective Case #${state.detectiveIndex + 1} Solved`);
+            fb.className = "feedback-panel visible is-correct";
+            fbTitle.textContent = "🕵️‍♀️ Case Solved! +€25 Detective Bonus!";
+          } else {
+            btn.classList.add("wrong");
+            fb.className = "feedback-panel visible is-wrong";
+            fbTitle.textContent = `Almost! The right fix is “${correctOption.text}”.`;
+          }
+
+          fbRule.innerHTML = `<strong>💡 Why:</strong> ${currentCase.explanation}`;
+          updateProgressHUD();
+        });
+
+        pillsRow.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================================
+       SCREEN NAVIGATION & RESTART
+       ========================================================================== */
+    function startGame() {
+      state.act = 1;
+      state.casinoIndex = 0;
+      state.detectiveIndex = 0;
+      state.cash = 100;
+      state.currentBet = null;
+      state.casinoAnswered = false;
+      state.detectiveAlienFound = false;
+      state.detectiveSolved = false;
+
+      hudCash.textContent = "€100";
+      sidebarCash.textContent = "€100";
+      walletLog.innerHTML = `<li><span>Starting travel budget</span><span class="plus">€100</span></li>`;
+
+      screenWelcome.classList.add("hidden");
+      screenTransition.classList.add("hidden");
+      screenVictory.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+
+      renderCasinoRound();
+    }
+
+    function showVictory() {
+      state.act = 3;
+      updateProgressHUD();
+      screenGame.classList.add("hidden");
+      screenVictory.classList.remove("hidden");
+
+      let rank = "Polite Traveler Abroad 🌍";
+      if (state.cash >= 260) {
+        rank = "Master of City Etiquette & Grammar 👑";
+      } else if (state.cash >= 180) {
+        rank = "Confident Traveler & Detective ✨";
+      }
+
+      document.getElementById("victory-rank-badge").textContent =
+        `${rank} • Final Wallet: €${state.cash}`;
+    }
+
+    document.getElementById("btn-start-game").addEventListener("click", startGame);
+    document.getElementById("btn-play-again").addEventListener("click", startGame);
+
+    document.getElementById("btn-casino-next").addEventListener("click", () => {
+      if (state.casinoIndex < CASINO_ROUNDS.length - 1) {
+        state.casinoIndex += 1;
+        renderCasinoRound();
+      } else {
+        screenGame.classList.add("hidden");
+        screenTransition.classList.remove("hidden");
+        document.getElementById("transition-summary").innerHTML =
+          `You finished the <strong>Grammar Casino</strong> with <strong>€${state.cash}</strong> in your wallet! Ready to solve 5 City Detective cases?`;
+      }
+    });
+
+    document.getElementById("btn-start-act2").addEventListener("click", () => {
+      screenTransition.classList.add("hidden");
+      screenGame.classList.remove("hidden");
+      renderDetectiveRound();
+    });
+
+    document.getElementById("btn-detective-next").addEventListener("click", () => {
+      if (state.detectiveIndex < DETECTIVE_CASES.length - 1) {
+        state.detectiveIndex += 1;
+        renderDetectiveRound();
+      } else {
+        showVictory();
+      }
+    });
+
+    document.getElementById("theme-selector").addEventListener("change", (e) => {
+      document.body.setAttribute("data-theme", e.target.value);
+    });
+  </script>
+</body>
+</html>
